@@ -1,0 +1,138 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<div class="profile-page" *ngIf="!loading && profile">
+  <div class="profile-header">
+    <div class="avatar-container">
+      <div class="avatar" *ngIf="profile.username">
+        {{ profile.username?.charAt(0)?.toUpperCase() }}
+      </div>
+      <div class="avatar-placeholder" *ngIf="!profile.username">
+        <i class="fas fa-user"></i>
+      </div>
+    </div>
+
+    <div class="user-info">
+      <h1>{{ profile.username }}</h1>
+      <p class="email">
+        <i class="far fa-envelope"></i> {{ profile.email }}
+      </p>
+
+      <div class="personality-badge" *ngIf="profile.personality_type">
+        <i class="fas fa-brain"></i>
+        <span>{{ profile.personality_type | titlecase }} Personality</span>
+      </div>
+    </div>
+
+    <button [class]="editMode ? 'btn-cancel' : 'btn-edit'" (click)="editMode = !editMode">
+      <i class="fas" [ngClass]="editMode ? 'fa-xmark' : 'fa-pen-to-square'"></i>
+      {{ editMode ? 'Cancel' : 'Edit Profile' }}
+    </button>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon coin-icon">
+        <i class="fas fa-coins"></i>
+      </div>
+      <div class="stat-value">{{ profile.coins }}</div>
+      <div class="stat-label">Total Coins</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon level-icon">
+        <i class="fas fa-award"></i>
+      </div>
+      <div class="stat-value">Level {{ profile.level }}</div>
+      <div class="stat-label">
+        <div class="level-bar">
+          <div class="level-fill" [style.width.%]="getLevelProgress()"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon favorite-icon">
+        <i class="fas fa-heart"></i>
+      </div>
+      <div class="stat-value">{{ favorites.length }}</div>
+      <div class="stat-label">Saved Movies</div>
+    </div>
+  </div>
+
+  <div class="edit-form-container" *ngIf="editMode">
+    <div class="section-header">
+      <i class="fas fa-user-gear"></i>
+      <h2>Edit Profile Details</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Biography</label>
+      <textarea [(ngModel)]="editForm.bio" placeholder="Tell the community about yourself..." rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Favorite Movie Genre</label>
+      <div class="select-wrapper">
+        <select [(ngModel)]="editForm.favorite_genre">
+          <option value="">Select a genre</option>
+          <option *ngFor="let g of genres" [value]="g">{{ g | titlecase }}</option>
+        </select>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </div>
+
+    <div class="success-msg" *ngIf="saveSuccess">
+      <i class="fas fa-circle-check"></i> Profile updated successfully!
+    </div>
+
+    <button class="btn-save" (click)="saveProfile()" [disabled]="saveLoading">
+      <i class="fas fa-spinner fa-spin" *ngIf="saveLoading"></i>
+      <i class="fas fa-floppy-disk" *ngIf="!saveLoading"></i>
+      {{ saveLoading ? 'Saving...' : 'Save Changes' }}
+    </button>
+  </div>
+
+  <div class="bio-section" *ngIf="!editMode && profile.bio">
+    <div class="section-header">
+      <i class="fas fa-address-card"></i>
+      <h2>About Me</h2>
+    </div>
+    <p>{{ profile.bio }}</p>
+  </div>
+
+  <div class="favorites-section">
+    <div class="section-header">
+      <i class="fas fa-clapperboard"></i>
+      <h2>Favorite Movies ({{ favorites.length }})</h2>
+    </div>
+
+    <div class="favorites-grid" *ngIf="favorites.length > 0">
+      <div class="fav-card" *ngFor="let fav of favorites">
+        <div class="poster-container">
+          <img *ngIf="fav.movie_details?.poster_url" [src]="fav.movie_details.poster_url" [alt]="fav.movie_details?.title">
+          <div *ngIf="!fav.movie_details?.poster_url" class="fav-placeholder">
+            <i class="fas fa-film"></i>
+          </div>
+          <div class="overlay">
+            <button class="btn-remove" (click)="removeFavorite(fav.movie)">
+              <i class="fas fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+        <div class="fav-info">
+          <p class="fav-title">{{ fav.movie_details?.title }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-favs" *ngIf="favorites.length === 0">
+      <i class="fas fa-cloud-moon"></i>
+      <p>No favorites yet. Start building your collection!</p>
+    </div>
+  </div>
+</div>
+
+<div class="loading-state" *ngIf="loading">
+  <i class="fas fa-circle-notch fa-spin"></i>
+  <p>Loading profile...</p>
+</div>

@@ -1,0 +1,73 @@
+<div class="movies-page">
+  <div class="page-header">
+    <h1>Movie Library</h1>
+    <p>Discover your next cinematic experience</p>
+  </div>
+
+  <div class="controls">
+    <div class="search-bar">
+      <i class="icon-search"></i>
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Search movies..." (input)="loadMovies()">
+    </div>
+
+    <div class="filters">
+      <select [(ngModel)]="selectedMood" (change)="loadMovies()">
+        <option value="">All Moods</option>
+        <option *ngFor="let m of moods" [value]="m">{{ m | titlecase }}</option>
+      </select>
+      <select [(ngModel)]="selectedGenre" (change)="loadMovies()">
+        <option value="">All Genres</option>
+        <option *ngFor="let g of genres" [value]="g">{{ g | titlecase }}</option>
+      </select>
+      <button class="btn-clear" (click)="clearFilters()">Clear</button>
+    </div>
+    <button class="btn-random" (click)="getRandomMovie()">
+      <i class="icon-shuffle"></i> Random Movie
+    </button>
+  </div>
+
+  <div class="random-card" *ngIf="randomMovie">
+    <div class="random-content" (click)="goToMovie(randomMovie.id)">
+      <div class="info">
+        <h3>{{ randomMovie.title }}</h3>
+        <p>{{ randomMovie.genre | titlecase }} • {{ randomMovie.year }} • <span class="rating-icon">★</span> {{ randomMovie.rating }}</p>
+      </div>
+      <button class="btn-dismiss" (click)="$event.stopPropagation(); randomMovie = null">
+        <i class="icon-close"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading">Loading...</div>
+
+  <div class="movies-grid" *ngIf="!loading">
+    <div class="movie-card" *ngFor="let movie of movies" (click)="goToMovie(movie.id)">
+      <div class="movie-poster">
+        <img *ngIf="movie.poster_url" [src]="movie.poster_url" [alt]="movie.title" loading="lazy">
+        <div *ngIf="!movie.poster_url" class="poster-placeholder">
+          <i class="icon-film"></i>
+        </div>
+        <button class="fav-btn" (click)="toggleFavorite($event, movie)" [class.active]="movie.is_favorite">
+          <svg class="heart-icon" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="movie-info">
+        <h3 class="movie-title">{{ movie.title }}</h3>
+        <div class="movie-meta">
+          <span class="genre-tag">{{ movie.genre | titlecase }}</span>
+        </div>
+        <div class="movie-rating">
+          <span class="star-icon">★</span> {{ movie.rating }} • {{ movie.year }}
+        </div>
+        <p class="movie-desc">{{ movie.description | slice:0:80 }}...</p>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="movies.length === 0">
+      <p>No movies found. Try different filters.</p>
+    </div>
+  </div>
+</div>

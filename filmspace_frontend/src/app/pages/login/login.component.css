@@ -1,0 +1,135 @@
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #05050a;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Қанық оң жақ градиент */
+.bg-gradient-1 {
+  position: absolute;
+  top: -5%;
+  right: -5%;
+  width: 550px;
+  height: 550px;
+  /* Түс қанықтылығы арттырылды (0.4 opacity) */
+  background: radial-gradient(circle, rgba(123, 47, 255, 0.4) 0%, rgba(123, 47, 255, 0) 70%);
+  filter: blur(50px);
+  z-index: 0;
+}
+
+/* Қанық сол жақ градиент */
+.bg-gradient-2 {
+  position: absolute;
+  bottom: -5%;
+  left: -5%;
+  width: 550px;
+  height: 550px;
+  /* Түс қанықтылығы арттырылды (0.3 opacity) */
+  background: radial-gradient(circle, rgba(199, 125, 255, 0.3) 0%, rgba(199, 125, 255, 0) 70%);
+  filter: blur(50px);
+  z-index: 0;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 3rem;
+  width: 100%;
+  max-width: 420px;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.logo-text {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #c77dff;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  /* Жазудың артындағы қанық неон эффектісі */
+  text-shadow: 0 0 25px rgba(199, 125, 255, 0.7);
+}
+
+.auth-header p {
+  color: #9494b8;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: #e0e0e0;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #c77dff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(199, 125, 255, 0.15);
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #c77dff, #7b2fff);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 1rem;
+  box-shadow: 0 10px 25px rgba(123, 47, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow: 0 15px 30px rgba(123, 47, 255, 0.6);
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 2rem;
+  color: #888;
+}
+
+.auth-link a {
+  color: #c77dff;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 5px;
+  transition: color 0.2s;
+}
+
+.auth-link a:hover {
+  color: #fff;
+  text-decoration: underline;
+}

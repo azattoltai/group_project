@@ -1,0 +1,80 @@
+<div class="detail-page" *ngIf="!loading && movie">
+  <button class="back-btn" (click)="goBack()">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+
+  <div class="movie-hero">
+    <div class="movie-poster">
+      <img *ngIf="movie.poster_url" [src]="movie.poster_url" [alt]="movie.title">
+      <div *ngIf="!movie.poster_url" class="poster-placeholder">
+        <i class="fas fa-film"></i>
+      </div>
+    </div>
+
+    <div class="movie-details">
+      <div class="tags">
+        <span class="tag genre">{{ movie.genre | titlecase }}</span>
+        <span class="tag mood">{{ movie.mood | titlecase }}</span>
+      </div>
+
+      <h1>{{ movie.title }}</h1>
+
+      <div class="meta">
+        <span><i class="fas fa-calendar"></i> {{ movie.year }}</span>
+        <span *ngIf="movie.director"><i class="fas fa-video"></i> {{ movie.director }}</span>
+        <span><i class="fas fa-star star-icon"></i> {{ movie.rating }}/10</span>
+      </div>
+
+      <p class="description">{{ movie.description }}</p>
+
+      <div class="keywords" *ngIf="movie.keywords">
+        <span *ngFor="let kw of movie.keywords.split(',')" class="keyword-tag">{{ kw.trim() }}</span>
+      </div>
+
+      <button class="btn-fav" (click)="toggleFavorite()" [class.active]="movie.is_favorite">
+        <i class="fas fa-heart"></i>
+        {{ movie.is_favorite ? ' In Favorites' : ' Add to Favorites' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="reviews-section">
+    <h2>Reviews ({{ reviews.length }})</h2>
+
+    <div class="review-form">
+      <h3>Write a Review</h3>
+      <div class="rating-input">
+        <label>Rating:</label>
+        <input type="range" [(ngModel)]="newReview.rating" min="1" max="10" step="1">
+        <span><i class="fas fa-star star-icon"></i> {{ newReview.rating }}/10</span>
+      </div>
+      <textarea [(ngModel)]="newReview.text" placeholder="Share your thoughts..." rows="4"></textarea>
+
+      <div class="error-msg" *ngIf="reviewError">{{ reviewError }}</div>
+
+      <button class="btn-submit" (click)="submitReview()" [disabled]="reviewLoading">
+        {{ reviewLoading ? 'Submitting...' : 'Submit Review (+5 coins)' }}
+      </button>
+    </div>
+
+    <div class="reviews-list">
+      <div class="review-card" *ngFor="let review of reviews">
+        <div class="review-header">
+          <span class="review-user">{{ review.username }}</span>
+          <span class="review-rating"><i class="fas fa-star star-icon"></i> {{ review.rating }}/10</span>
+          <span class="review-date">{{ review.created_at | date:'mediumDate' }}</span>
+        </div>
+        <p class="review-text">{{ review.text }}</p>
+        <div class="review-actions" *ngIf="review.username === currentUser?.username">
+          <button class="btn-delete" (click)="deleteReview(review.id)">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading-state" *ngIf="loading">
+  <i class="fas fa-spinner fa-spin"></i> Loading movie...
+</div>

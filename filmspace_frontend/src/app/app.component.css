@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0a0a0f;
+  color: #e8e8f0;
+  min-height: 100vh;
+}
+
+.main-header, .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 70px;
+  background: rgba(10, 10, 20, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+}
+
+.header-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-brand, .logo-area {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo-text, .brand-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: #c77dff;
+  letter-spacing: -1px;
+  margin-right: 20px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar .nav-links {
+  flex: 1;
+}
+
+.main-header .nav-links {
+  margin-left: auto;
+}
+
+.nav-links a, .nav-item {
+  color: #9494b8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-links a.active, .nav-item.active {
+  color: #ffffff !important;
+  background: #8b5cf6 !important;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+.nav-links a:hover:not(.active), .nav-item:hover:not(.active) {
+  color: #ffffff;
+  background: rgba(199, 125, 255, 0.1);
+}
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.username {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.logout-btn {
+  background: rgba(255, 80, 80, 0.1);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 80, 80, 0.2);
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #ff5555;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 85, 85, 0.4);
+}
+
+main {
+  min-height: 100vh;
+}
+
+main.with-nav, header + main {
+  padding-top: 70px;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    gap: 4px;
+  }
+  .nav-links a {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  .username {
+    display: none;
+  }
+}
